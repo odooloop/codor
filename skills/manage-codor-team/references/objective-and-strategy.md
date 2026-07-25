@@ -71,7 +71,8 @@ Do not fill capacity with unrelated busywork. When the route critical path is bl
 - A worker committed successfully but mentioned an obsolete coordinator, leaving a silent completion.
 - Broad assignments sent architecture and concurrency decisions to a junior mechanical model.
 - A coordinator performed implementation instead of keeping lanes supplied.
-- A hidden subagent overlapped the parent's files.
+- An undisclosed subagent overlapped the parent's files; internal subagents are
+  now allowed but their parent reports `SUBAGENTS_RUNNING` and owns the lane.
 - A worker touched a shared test database instead of an isolated environment.
 - A malformed `git worktree` search reported dirty worktrees as absent.
 - An unbounded `codor tail` command waited indefinitely.

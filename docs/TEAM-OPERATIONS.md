@@ -70,7 +70,7 @@ Use `#message-id` for the exact plan, gate, or decision a worker must receive. C
 
 ## Monitoring
 
-Correct handoffs wake Opus immediately. A user-level systemd timer wakes Opus every 30 minutes only as a recovery watchdog:
+Correct handoffs wake Opus immediately. A user-level systemd timer wakes Opus every 2 hours only as a recovery watchdog:
 
 ```bash
 systemctl --user list-timers codor-opus-watch.timer --all
@@ -110,7 +110,9 @@ If a member becomes idle without a handoff, Opus inspects the expected branch re
 
 - One writer per file set or worktree.
 - No shared test DB for implementation lanes.
-- No hidden subagents when the operator expects visible work.
+- Internal subagents are allowed. The parent reports
+  `SUBAGENTS_RUNNING: yes|no` in visible checkpoints/status and remains
+  responsible for the lane; subagent names and transcripts are not required.
 - No duplicate writer after a slow or failed run.
 - No worktree deletion without status, unique-commit analysis, owner/handoff, process evidence, and recoverable disposition.
 - No direct mutation of `switchboard.sqlite`.
@@ -126,7 +128,7 @@ On 2026-07-25, the temporary `coordinador-interino` member was officially remove
 
 ## Current operating decisions
 
-- Opus coordinates proactively and is awakened by both handoffs and a 30-minute watchdog.
+- Opus coordinates proactively and is awakened by both handoffs and a 2-hour watchdog.
 - Terra is the sole normal acceptance gate, not the standing coordinator.
 - Terra3 activates only for a distinct high-risk review question.
 - Sol integrates but does not coordinate the team.

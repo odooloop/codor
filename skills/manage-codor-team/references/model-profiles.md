@@ -19,7 +19,7 @@ These are operational profiles for the current `cxc` sessions, not universal cla
 - **Role:** delivery coordinator and architecture synthesizer.
 - **Strengths:** cross-file reasoning, adversarial review, finding contract gaps, turning results into dependencies.
 - **Assign:** coordination cycles, architecture decisions, dependency routing, and sealed task cards.
-- **Do not assign:** routine implementation, repetitive edits, or hidden internal subagents when visible lanes are required.
+- **Do not assign:** routine implementation or repetitive edits. Internal subagents are allowed when Opus reports `SUBAGENTS_RUNNING` in its visible status.
 - **Guardrail:** Terra owns the normal acceptance gate. Opus must not review its own architecture as the final gate or absorb implementation.
 
 ### Sol2 (`codex`, `gpt-5.6-sol`)
@@ -35,7 +35,7 @@ These are operational profiles for the current `cxc` sessions, not universal cla
 - **Role:** principal product/UI implementer.
 - **Strengths:** Filament Resources, UI, MCP, end-to-end product surfaces, large reviewable feature slices.
 - **Assign:** independent UI/product lane with a dedicated worktree and isolated database.
-- **Guardrails:** no shared test DB; no hidden subagents; require Terra gate. A prior feature needed remediation after touching shared DB and overlapping an internal subagent.
+- **Guardrails:** no shared test DB; report `SUBAGENTS_RUNNING: yes|no`; require Terra gate. A prior feature needed remediation after touching shared DB and overlapping an undisclosed internal subagent, so the parent remains responsible for lane boundaries.
 - **Evidence:** 24 completed runs, no recorded run failure in the snapshot.
 
 ### Mini (`pi`, `minimax/MiniMax-M3`)

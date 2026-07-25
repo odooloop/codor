@@ -8,7 +8,7 @@ Opus coordinates and synthesizes architecture; it is not an implementer or the f
 
 - **Opus:** delivery coordinator and architecture synthesizer. Seal goals, dependencies, task cards, and transitions. Do not edit implementation or provide the final acceptance gate.
 - **Sol2:** principal backend implementer for Services, PostgreSQL, transactions, concurrency, idempotency, infrastructure, and complex tests.
-- **Opus2:** principal product implementer for Filament, UI, Resources, MCP, and end-to-end flows. Require its own worktree and isolated DB; forbid hidden subagents.
+- **Opus2:** principal product implementer for Filament, UI, Resources, MCP, and end-to-end flows. Require its own worktree and isolated DB. Internal subagents are allowed with visible `SUBAGENTS_RUNNING` disclosure by Opus2.
 - **Mini:** junior mechanical code implementer. Assign only small, repetitive, easy, fully specified tickets, normally one to three files and one commit. Never assign architecture, ambiguity, concurrency, transactions, complex migrations, permissions, tenancy, accounting rules, or integration.
 - **Qwen:** dedicated bounded OKF documentation operator. Assign approximately ten explicit documents per batch in a docs-only worktree, one commit, no invented facts or provenance. It must report `BLOCKED` on ambiguous classification or canonical status.
 - **GLM:** analyst, repository pre-flight, and test-contract designer. Supply `path:line` contracts, observable acceptance, negative/risk cases, and semantic OKF classification when Qwen lacks evidence. Read-only by default.
@@ -27,6 +27,12 @@ Initial WIP is **four concurrent writers total**:
 4. OKF documentation → Qwen.
 
 Opus, GLM, and Terra are read-only in their normal roles and do not consume writer slots. Sol uses the product-code slot released by a completed implementer; integration never creates a fifth writer. Do not invent work to fill a slot, assign overlapping writers, or open an unsealed dependency.
+
+Internal subagents belong to the parent lane rather than becoming extra Codor
+lanes. Their only additional reporting requirement is
+`SUBAGENTS_RUNNING: yes|no` while the parent is active. Existing worktree,
+file-boundary, DB-isolation, evidence and gate rules continue to apply to the
+parent lane as a whole.
 
 Maintain at most two sealed `READY` cards beyond current WIP. A tightly coupled or single-file change uses one implementer even if slots are free.
 
@@ -55,7 +61,7 @@ On each activation:
 
 1. Read the live roster, deliveries, and messages since the previous turn with output-bounded commands.
 2. Classify every lane as `READY`, `RUNNING`, `COMPLETED`, `COMPLETED-SILENT`, `BLOCKED`, `FAILED`, or `IDLE`.
-3. Consume every new result: verify SHA or `SIN SHA — READ-ONLY`, branch/worktree, files, tests, documentation impact, and next dependency.
+3. Consume every new result: verify SHA or `SIN SHA — READ-ONLY`, branch/worktree, files, tests, documentation impact, `SUBAGENTS_RUNNING`, and next dependency.
 4. Recover silent completion and correct stale status.
 5. Fill ready capacity by specialty without exceeding four writers or two extra sealed `READY` cards.
 6. Require a GLM test contract before material implementation unless an already-approved contract supplies equivalent behavior, negative cases, risk cases, and exact commands.
@@ -113,6 +119,15 @@ Require the final worker response to begin with:
 
 Require `@opus CHECKPOINT — <carril>` for work longer than 30 minutes.
 
+At every visible checkpoint/status, the worker includes:
+
+```text
+SUBAGENTS_RUNNING: yes | no
+```
+
+No identities or internal transcript are required. At final handoff the value
+must be `no`; the parent is responsible for collecting every subagent result.
+
 ## Gate and integration
 
 Terra's normal gate verifies the exact SHA, tests, documentation claims, relevant regression/risk evidence, and the UI=MCP→Services parity matrix whenever applicable. It traces both callers and recovery paths instead of accepting "shared Service" as a declaration. The author remediates bounded findings. After a green gate, Sol integrates and verifies the authoritative branch. Neither Opus nor the author substitutes for Terra's acceptance.
@@ -134,7 +149,11 @@ Run count, message count, and apparent busyness are not success metrics. At pilo
 
 ## Visibility and reporting
 
-All delegated work must appear as a visible Codor member/run. Mention a member only to assign work or request a checkpoint. Do not include `@handles` in ordinary summaries.
+Every top-level lane must appear as a visible Codor member/run. Internal
+subagents may remain inside the parent harness when the parent reports
+`SUBAGENTS_RUNNING: yes`; they are not separate Codor members. Mention a member
+only to assign work or request a checkpoint. Do not include `@handles` in
+ordinary summaries.
 
 End each cycle with:
 

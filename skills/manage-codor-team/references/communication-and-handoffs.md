@@ -97,18 +97,25 @@ SHA: <sha> | SIN SHA — READ-ONLY
 ARCHIVOS:
 VALIDACIÓN:
 BLOQUEOS:
+SUBAGENTS_RUNNING: no
 SIGUIENTE DEPENDENCIA:
 ```
 
-For work longer than the watchdog interval:
+For work longer than the task-card checkpoint interval (normally 30 minutes):
 
 ```text
 @opus CHECKPOINT — <carril>
 HITO:
 EVIDENCIA:
 BLOQUEO:
+SUBAGENTS_RUNNING: yes | no
 SIGUIENTE HITO:
 ```
+
+Internal subagents are allowed. The parent does not need to expose their names
+or transcripts; it only reports `SUBAGENTS_RUNNING: yes` while any are active
+and `no` otherwise. The parent remains the visible owner and must finish with
+`no` after collecting their results.
 
 An `ACK_OK` is not a deliverable.
 
@@ -118,7 +125,7 @@ Use event-driven coordination first. Correct handoffs mention Opus and wake it i
 
 - script: `/home/vale/.local/bin/codor-opus-watch`;
 - unit: `/home/vale/.config/systemd/user/codor-opus-watch.timer`;
-- interval: 30 minutes;
+- interval: 2 hours;
 - policy: `skills/manage-codor-team/references/coordination-policy.md`.
 
 The script skips a cycle when Opus is already `running` or `queued`, preventing duplicate turns.

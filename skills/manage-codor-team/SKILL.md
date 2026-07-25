@@ -32,7 +32,9 @@ Read every selected reference completely before acting.
 
 - Mentions wake agents. Mention a handle only to assign work or request a checkpoint; write plain names in summaries.
 - A visible `idle` state means no turn is executing. Do not describe idle agents as working silently.
-- Do not use hidden subagents when the operator requires visible Codor lanes.
+- Internal subagents are allowed. While any are active, the parent must report
+  `SUBAGENTS_RUNNING: yes` in its next visible checkpoint/status; otherwise it
+  reports `no`. The parent remains accountable for the lane and its boundaries.
 - Do not duplicate a running task or interrupt a healthy process merely because it is slow.
 - Do not delete a dirty worktree, unique commit, or queued handoff without a recoverable disposition and explicit authority.
 - Do not print tokens, API keys, bearer credentials, or full sensitive process arguments.

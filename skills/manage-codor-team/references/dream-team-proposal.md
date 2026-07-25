@@ -80,6 +80,9 @@ No handoff is complete without an artifact, evidence, and a next transition. A c
 - Qwen may keep reducing the existing OKF backlog while the three product-code lanes advance. Its lane is not a prerequisite for starting unrelated code.
 - Sol uses the product-code slot released by a completed implementer while integrating that lane; integration never creates a fifth writer.
 - Maximum one writer per file set and one worktree per lane.
+- Internal subagents are allowed inside a parent lane. They do not create a
+  separate Codor lane; the parent reports `SUBAGENTS_RUNNING: yes|no` and
+  remains responsible for the lane's files, worktree, evidence and handoff.
 - GLM may prepare only the next approved slice; it does not build an unbounded speculative backlog.
 - Terra activates as soon as a reviewable SHA exists. Review should not wait for a large batch.
 - Sol activates only after a green gate or for an explicitly assigned conflict.
