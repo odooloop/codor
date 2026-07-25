@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Codor Team"
+  short_description: "Coordinate visible Codor agent teams safely"
+  default_prompt: "Use $manage-codor-team to audit the channel, assign specialized lanes, and enforce visible handoffs."
